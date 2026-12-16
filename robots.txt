@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dailytally.pages.dev/sitemap.xml

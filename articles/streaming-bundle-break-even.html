@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Streaming Bundles: The Month You Break Even | The Daily Tally</title>
+<meta name="description" content="A bundle is a discount only if you would have kept both services anyway. Here is the monthly arithmetic — and the annual-plan trap.">
+<link rel="canonical" href="https://dailytally.pages.dev/articles/streaming-bundle-break-even.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Streaming Bundles: The Month You Break Even | The Daily Tally">
+<meta property="og:description" content="A bundle is a discount only if you would have kept both services anyway. Here is the monthly arithmetic — and the annual-plan trap.">
+<meta property="og:url" content="https://dailytally.pages.dev/articles/streaming-bundle-break-even.html">
+<meta property="og:site_name" content="The Daily Tally">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400&family=Public+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --paper:#F7F3E9;--paper-2:#EFE8D9;--white:#FFFDF8;
+  --ink:#16140F;--text:#3B362D;--dim:#716A5D;
+  --red:#D5432D;--green:#1B6B4A;--blue:#234E70;
+  --line:#D8D0BE;--line-soft:#E7DFCF;--max:1200px;
+}
+html{-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+body{font-family:'Public Sans',sans-serif;background:var(--paper);color:var(--text);line-height:1.72;font-size:16px}
+h1,h2,h3,.display{font-family:'Bodoni Moda',Georgia,serif;font-weight:500;line-height:1.05;letter-spacing:-.015em;color:var(--ink)}
+em{font-style:italic}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.mono{font-family:'JetBrains Mono',monospace}
+.container{max-width:var(--max);margin:0 auto;padding:0 28px}
+.topbar{background:var(--ink);color:#D8D0BE;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;text-align:center;padding:9px 16px}
+.topbar b{color:#F7F3E9;font-weight:500}
+.topbar i{display:inline-block;width:6px;height:6px;background:var(--red);border-radius:50%;margin:0 14px 1px}
+header{position:sticky;top:0;z-index:100;background:rgba(247,243,233,.95);backdrop-filter:blur(10px);border-bottom:2px solid var(--ink)}
+.nav{height:86px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:baseline;gap:14px;white-space:nowrap}
+.brand .name{font-family:'Bodoni Moda',serif;font-size:36px;line-height:1;letter-spacing:-.02em;color:var(--ink)}
+.brand .name em{color:var(--red)}
+.brand small{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.navlinks{display:flex;gap:24px;align-items:center}
+.navlinks a{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text)}
+.navlinks a:hover{color:var(--red)}
+.chip{border:1px solid var(--ink);padding:9px 13px;font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:var(--paper)}
+.chip:hover{background:var(--red);border-color:var(--red)}
+.hero{padding:86px 0 74px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.16fr .84fr;gap:70px;align-items:start}
+.eyebrow{display:flex;align-items:center;gap:12px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:28px}
+.eyebrow:before{content:"";width:34px;height:1px;background:var(--red)}
+.hero h1{font-size:clamp(58px,7.4vw,116px);line-height:.86;letter-spacing:-.04em}
+.hero h1 em{color:var(--red)}
+.hero .intro{max-width:560px;margin-top:28px;font-size:18px;color:#585145;line-height:1.75}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 22px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--ink);transition:.2s}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.solid:hover{background:var(--red);border-color:var(--red)}
+.btn.line:hover{background:var(--ink);color:var(--paper)}
+.hero-note{margin-top:28px;font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.ledger{border:1px solid var(--ink);background:var(--white)}
+.ledger-head{background:var(--ink);color:var(--paper);display:flex;justify-content:space-between;gap:12px;font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;padding:12px 16px}
+.ledger-body{padding:22px 20px 8px}
+.ledger-body .label{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.ledger-body .big{font-family:'Bodoni Moda',serif;font-size:72px;line-height:1;color:var(--ink);margin:12px 0 10px;letter-spacing:-.03em}
+.ledger-body p{font-size:14px;color:var(--dim);line-height:1.65;margin-bottom:18px}
+.ledger-list{border-top:1px solid var(--line)}
+.ledger-list a{display:flex;justify-content:space-between;gap:16px;padding:14px 20px;border-bottom:1px solid var(--line-soft);font-size:14px;color:var(--text)}
+.ledger-list a:hover{background:var(--paper-2);color:var(--red)}
+.ledger-list .v{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--red);white-space:nowrap;padding-top:3px}
+.section{padding:86px 0}
+.section.alt{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:38px}
+.sec-head .kicker{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
+.sec-head h2{font-size:clamp(40px,4.8vw,64px);line-height:.96}
+.sec-head p{max-width:430px;color:var(--dim);font-size:15px;margin-top:12px}
+.sec-link{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--red);padding-bottom:5px;white-space:nowrap}
+.index{border-top:2px solid var(--ink)}
+.index-head,.idx{display:grid;grid-template-columns:54px minmax(0,1fr) 130px 190px;gap:18px;align-items:center}
+.index-head{padding:12px 16px;background:var(--ink);color:var(--paper);font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase}
+.idx{padding:22px 16px;border-bottom:1px solid var(--line);transition:background .2s}
+.idx:hover{background:var(--white)}
+.idx .no{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--red)}
+.idx .title{font-family:'Bodoni Moda',serif;font-size:28px;line-height:1.08;color:var(--ink);letter-spacing:-.01em}
+.idx:hover .title{color:var(--red)}
+.idx .title small{display:block;font-family:'Public Sans',sans-serif;font-size:13px;color:var(--dim);line-height:1.55;margin-top:6px;letter-spacing:0}
+.idx .cat{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.idx .value{font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.6;color:var(--green)}
+.idx .value b{display:block;font-family:'Bodoni Moda',serif;font-size:26px;font-weight:500;color:var(--ink);line-height:1}
+.method{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.step{padding-top:22px;border-top:2px solid var(--ink)}
+.step .n{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:var(--red);margin-bottom:18px}
+.step h3{font-size:30px;line-height:1.08;margin-bottom:10px}
+.step p{font-size:14px;color:var(--dim);line-height:1.72}
+.calculator{background:var(--ink);color:#D8D0BE;padding:84px 0;border-top:1px solid var(--ink)}
+.calculator .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.calculator .kicker{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#F08A75;margin-bottom:14px}
+.calculator h2{color:var(--paper);font-size:clamp(42px,5vw,68px);line-height:.96}
+.calculator p{color:#B7AE9C;margin-top:16px;font-size:15px;max-width:480px}
+.calc-form{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+.calc-form label{display:block;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#A69C89;margin-bottom:7px}
+.calc-form input{width:100%;background:#23201A;border:1px solid #3A352C;color:var(--paper);padding:13px 12px;font-family:'JetBrains Mono',monospace;font-size:14px;outline:none}
+.calc-form input:focus{border-color:#F08A75}
+.calc-out{border-top:1px solid #3A352C;margin-top:26px;padding-top:24px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.calc-out .label{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#A69C89}
+.calc-out .result{font-family:'Bodoni Moda',serif;font-size:76px;line-height:.9;color:#F7F3E9;letter-spacing:-.03em}
+.calc-out .sub{font-size:13px;color:#A69C89;max-width:240px;line-height:1.6}
+footer{padding:56px 0 26px;background:var(--paper-2);border-top:2px solid var(--ink)}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;padding-bottom:36px;border-bottom:1px solid var(--line)}
+.foot-brand p{margin-top:16px;max-width:320px;font-size:14px;color:var(--dim);line-height:1.75}
+.foot h4{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:16px;font-weight:500}
+.foot a{display:block;font-size:14px;color:var(--text);margin-bottom:10px}
+.foot a:hover{color:var(--red)}
+.copy{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:22px;font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.05em;color:var(--dim);text-transform:uppercase}
+.page-head{padding:50px 0 0}
+.breadcrumb{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:24px}
+.breadcrumb a:hover{color:var(--red)}
+.breadcrumb span{margin:0 8px;color:#A79D8A}
+.article{padding:10px 0 84px}
+.article .kicker{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:16px}
+.article h1{font-size:clamp(46px,6vw,86px);line-height:.92;max-width:980px;margin-bottom:20px}
+.article .lede{font-size:20px;line-height:1.68;color:#585145;max-width:780px;margin-bottom:24px}
+.article .byline{display:flex;gap:20px;flex-wrap:wrap;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:30px}
+.stat-band{display:flex;align-items:center;gap:26px;flex-wrap:wrap;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:22px 0;margin-bottom:42px}
+.stat-band .stat{font-family:'Bodoni Moda',serif;font-size:76px;line-height:.88;color:var(--red);letter-spacing:-.03em}
+.stat-band .stat-label{font-size:14px;color:var(--dim);max-width:560px;line-height:1.65}
+.article-grid{display:grid;grid-template-columns:minmax(0,720px) 250px;gap:80px;align-items:start}
+.prose{min-width:0}
+.prose p{margin-bottom:22px;color:#403A30;font-size:17px;line-height:1.85}
+.prose h2{font-size:38px;line-height:1.06;margin:44px 0 16px}
+.prose ul{margin:0 0 24px 20px}
+.prose li{margin-bottom:10px;font-size:16px;line-height:1.72;color:#403A30}
+.prose li strong{color:var(--ink)}
+.prose .pull{margin:34px 0;padding:20px 0 20px 24px;border-left:3px solid var(--red);font-family:'Bodoni Moda',serif;font-size:31px;line-height:1.2;color:var(--ink)}
+.prose .verdict{background:var(--white);border:1px solid var(--ink);padding:28px;margin:38px 0}
+.verdict .label{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+.verdict h3{font-size:31px;line-height:1.08;margin-bottom:10px}
+.verdict p{margin:0;font-size:16px;color:var(--text);line-height:1.72}
+.table-wrap{overflow-x:auto;margin:24px 0 30px}
+.prose table{width:100%;border-collapse:collapse;margin:0;font-size:15px;background:var(--white);min-width:520px}
+.prose th,.prose td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.prose th{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);font-weight:500;background:var(--paper-2);border-bottom:2px solid var(--ink)}
+.prose td{color:#4A4439}
+.prose td b{color:var(--ink)}
+.prose .note{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.02em;color:var(--dim);border-top:1px solid var(--line);padding-top:14px;margin:28px 0;line-height:1.7}
+.side{position:sticky;top:112px}
+.side-box{border-top:2px solid var(--ink);padding:16px 0 24px}
+.side-box .mono{display:block;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+.side-box h3{font-size:26px;line-height:1.1;margin-bottom:10px}
+.side-box ul{margin:0 0 0 16px}
+.side-box li{font-size:13.5px;color:var(--dim);line-height:1.65;margin-bottom:7px}
+.side-box a{display:block;font-size:14px;color:var(--text);padding:9px 0;border-bottom:1px solid var(--line-soft)}
+.side-box a:hover{color:var(--red)}
+.related{padding:56px 0 0;border-top:2px solid var(--ink);margin-top:56px}
+.related h2{font-size:44px;margin-bottom:22px}
+.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:200;background:transparent}
+.progress i{display:block;height:100%;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0)}
+@media(max-width:1040px){
+  .hero-grid{grid-template-columns:1fr;gap:42px}
+  .index-head,.idx{grid-template-columns:44px minmax(0,1fr) 120px}
+  .index-head span:nth-child(4),.idx .value{display:none}
+  .calculator .calc-grid{grid-template-columns:1fr;gap:40px}
+  .article-grid{grid-template-columns:1fr;gap:42px}
+  .side{position:static}
+  .method{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:680px){
+  .navlinks,.brand small{display:none}
+  .hero{padding:58px 0 50px}
+  .hero h1{font-size:62px}
+  .section{padding:62px 0}
+  .index-head{display:none}
+  .idx{grid-template-columns:36px 1fr;gap:10px;padding:18px 4px}
+  .idx .cat,.idx .value{display:none}
+  .idx .title{font-size:25px}
+  .calc-form{grid-template-columns:1fr}
+  .calc-out .result{font-size:62px}
+  .article h1{font-size:46px}
+  .prose h2{font-size:31px}
+  .prose .pull{font-size:26px}
+  .stat-band .stat{font-size:62px}
+  .foot-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="topbar"><b>Vol. 02</b><i></i>What things cost to own<i></i><b>Independent tally</b></div>
+<header><div class="container nav">
+  <a class="brand" href="/index.html"><span class="name">The Daily <em>Tally</em></span><small>The numbers behind the stuff we buy</small></a>
+  <nav class="navlinks"><a href="/index.html#index">The index</a><a href="/index.html#method">Method</a><a href="/index.html#calculator">Calculator</a><a href="/about.html">About</a></nav>
+  <a class="chip" href="/index.html#index">Latest tallies</a>
+</div></header>
+<div class="progress"><i id="bar"></i></div>
+<div class="container page-head"><div class="breadcrumb"><a href="/index.html">Home</a><span>/</span><a href="/index.html#index">The index</a><span>/</span>Money</div></div>
+<article class="article"><div class="container">
+  <div class="kicker">Money</div>
+  <h1>Streaming Bundles: The Month You Break Even</h1>
+  <p class="lede">A bundle is a discount only if you would have kept both services anyway. Here is the monthly arithmetic — and the annual-plan trap.</p>
+  <div class="byline"><span>November 11, 2026</span><span>7 min read</span><span>Tallied by The Daily Tally</span></div>
+  <div class="stat-band"><div class="stat">$3</div><div class="stat-label">monthly edge of a $24 bundle over $15 + $12 separate plans in our example — before annual pricing changes the answer</div></div>
+  <div class="article-grid">
+    <div class="prose">
+<p>Streaming bundles are sold as a discount: two services for less than the price of two. Usually they are. The catch is that the comparison assumes you wanted both services in the first place. If you would have cancelled one of them, the “saving” is just a different way of paying for something you do not use.</p>
+<h2>The arithmetic</h2>
+<div class="table-wrap"><table>
+<tr><th>Option</th><th>Monthly</th><th>Annual</th></tr>
+<tr><td>Service A alone</td><td>$15</td><td>$150/year</td></tr>
+<tr><td>Service B alone</td><td>$12</td><td>$108/year</td></tr>
+<tr><td><b>Separate, monthly</b></td><td><b>$27</b></td><td>$324/year</td></tr>
+<tr><td><b>Bundle A+B</b></td><td><b>$24</b></td><td>$288/year</td></tr>
+<tr><td><b>Separate, annual</b></td><td>—</td><td><b>$258/year</b></td></tr>
+</table></div>
+<p>Against monthly plans, the bundle saves $3 a month. If switching to the bundle involves a one-off $12 setup cost, the break-even is four months. That is the simple case. The annual column is where the bundle loses: two annual plans cost $258 a year, while the bundle costs $288. The bundle is not automatically the cheapest way to keep both services.</p>
+<h2>The usage test</h2>
+<p>Before the maths, ask a simpler question: would you pay for both services separately? If the answer is yes, the bundle is a modest saving and worth taking. If the answer is no, the bundle is a discount on something you were about to drop. A $3 saving is not worth $24 of unused service.</p>
+<h2>What to check before switching</h2>
+<ul>
+<li><strong>Annual commitments.</strong> A cheap monthly bundle can be more expensive than two annual plans.</li>
+<li><strong>Ad tiers.</strong> A bundle that includes ads is not comparable with an ad-free plan.</li>
+<li><strong>Cancellation terms.</strong> Check what happens if you want to leave one service in the middle of the bundle.</li>
+<li><strong>Account sharing.</strong> Household rules differ. Make sure the people who use it are covered.</li>
+</ul>
+<div class="pull">Two services you would keep anyway are a good bundle. One you would drop is just a discount on clutter.</div>
+<h2>The month you break even</h2>
+<p>If the bundle is $3 a month cheaper and the switch costs $12, you break even in month four. If you have an annual plan, compare the yearly totals before switching; the bundle may never catch up. And if you would cancel one service anyway, the break-even point is irrelevant — you should make the cancellation first.</p>
+<div class="note">Prices are illustrative. Streaming plans and bundle terms change often; check current pricing before switching.</div>
+<div class="verdict"><div class="label">The tally</div><h3>A bundle is a usage test, not a discount</h3><p>If you would keep both services at full price, the bundle is a small monthly saving. If one service is only there because it came free with the other, the bundle is an upsell. Compare annual plans too — they often beat the bundle.</p></div>
+</div>
+    <aside class="side">
+      <div class="side-box"><span class="mono">The assumptions</span><ul><li>Service A $15/month, Service B $12/month, bundle A+B $24/month.</li><li>Annual plans: A $150/year, B $108/year.</li><li>A one-off $12 setup cost breaks even in four months at $3/month.</li></ul></div>
+      <div class="side-box"><span class="mono">More tallies</span><a href="/articles/razor-cost-per-shave.html">The Cost-Per-Shave Tally: Where Refill Pricing Actually Bites</a><a href="/articles/water-bottle-three-year-tally.html">A $40 Water Bottle vs. a $12 One: The Three-Year Tally</a></div>
+    </aside>
+  </div>
+  <div class="related"><h2>More from the index</h2><div class="index">
+    <div class="index-head"><span>No.</span><span>The tally</span><span>Category</span><span>The number</span></div>
+    <a class="idx" href="/articles/razor-cost-per-shave.html"><span class="no">01</span><span class="title">The Cost-Per-Shave Tally: Where Refill Pricing Actually Bites<small>Razor handles are cheap. The refills are the product. Here is the arithmetic behind cartridge, safety-razor and electric shaving.</small></span><span class="cat">Bath</span><span class="value"><b>$0.02</b></span></a><a class="idx" href="/articles/water-bottle-three-year-tally.html"><span class="no">02</span><span class="title">A $40 Water Bottle vs. a $12 One: The Three-Year Tally<small>The premium bottle saves money only if the cheap one keeps getting replaced. We ran the replacement arithmetic for three years.</small></span><span class="cat">Kitchen</span><span class="value"><b>$20</b></span></a><a class="idx" href="/articles/mattress-in-a-box-trial-tally.html"><span class="no">03</span><span class="title">Mattress-in-a-Box: What the 100-Night Trial Really Costs<small>A trial period is a return window, not a warranty. The money hides in pickup, disposal, foundations and the nights you spend deciding.</small></span><span class="cat">Home</span><span class="value"><b>100 nights</b></span></a>
+  </div></div>
+</div></article>
+<footer><div class="container">
+  <div class="foot-grid">
+    <div class="foot foot-brand"><a class="brand" href="/index.html"><span class="name">The Daily <em>Tally</em></span></a><p>A ledger of cost-per-use maths for home, kitchen, travel and money. We show the assumptions so you can change them.</p></div>
+    <div class="foot"><h4>Read</h4><a href="/index.html#index">The index</a><a href="/index.html#method">How we count</a><a href="/index.html#calculator">Cost-per-use calculator</a></div>
+    <div class="foot"><h4>Company</h4><a href="/about.html">About</a><a href="mailto:hello@dailytally.com">Contact</a></div>
+    <div class="foot"><h4>Details</h4><a href="/sitemap.xml">Sitemap</a><a href="/robots.txt">Robots</a></div>
+  </div>
+  <div class="copy"><span>&copy; 2026 The Daily Tally. All rights reserved.</span><span>Show the maths. Name the assumptions.</span></div>
+</div></footer>
+</body></html>
+<script>
+(function(){var b=document.getElementById('bar');if(!b)return;var d=document.documentElement;function u(){var h=d.scrollHeight-d.clientHeight;b.style.transform='scaleX('+(h?Math.min(1,Math.max(0,d.scrollTop/h)):0)+')';}window.addEventListener('scroll',u,{passive:true});window.addEventListener('resize',u);u();})();
+</script>
